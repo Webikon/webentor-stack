@@ -1,5 +1,16 @@
 # Webentor Core Changelog
 
+## 0.15.12
+
+- **Cloudinary transformation params contain no literal commas.** Naive `srcset` parsers (some
+  crawlers) split on every comma and requested junk URLs. Params are now joined with `%2C`, and
+  the format goes in its own chained `/f_auto` component, so CDN format negotiation and the
+  delivered images do not change.
+  E.g. `c_auto,f_auto,q_auto:good,w_960` → `c_auto%2Cq_auto:good%2Cw_960/f_auto`.
+- Consumer migration: `pnpm up @webikon/webentor-core` and `composer update webikon/webentor-core`
+  within `^0.15`. The URLs change, so Cloudinary derives each image once more. Accounts with
+  strict transformations must allow the new chained form before deploying.
+
 ## 0.15.11
 
 - **Custom block colours render on the frontend.** Custom (`style.color.*`) picks were dropped
