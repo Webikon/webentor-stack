@@ -1,5 +1,34 @@
 # Webentor Core Changelog
 
+## 0.15.13
+
+- **Security: block attributes are escaped in HTML attributes.** `<x-button>` escapes `title` and
+  runs `href` through `esc_url()`; the label goes through `wp_kses_post()`. `e-svg` escapes its
+  width/height/class and link, and inlines only `image/svg+xml` attachments. `e-table-cell` prints
+  `rowspan`/`colspan` as integers. All let a Contributor inject event handlers. Links with a
+  scheme outside `wp_allowed_protocols()` (`javascript:`, but also e.g. `viber:`) lose their `href`.
+- **Security: SVG uploads are sanitized.** Every uploaded or sideloaded SVG goes through
+  `enshrined/svg-sanitize` (new Composer dependency): scripts, event handlers, `javascript:` links
+  and remote references are stripped, and an SVG that cannot be parsed is rejected. Who may
+  upload SVGs does not change, but `wp_upload_bits()` (XML-RPC media uploads) now refuses SVGs
+  without `unfiltered_upload`. SVGs already in the media library are not touched.
+- **Security: core's real-MIME check is back for every non-SVG upload.** The old
+  `wp_check_filetype_and_ext` override trusted the extension alone, so e.g. a PHP file renamed
+  to `.jpg` was accepted. Files whose content does not match their extension are rejected again.
+- **Cloudinary images print `alt`.** `get_resized_cloud_picture()`/`get_resized_cloud_image()`
+  read it from the attachment (empty `alt=""` otherwise) and no longer print `retina="1"`.
+  New `webentor/image_alt` filter on `get_image_alt()` for attachments stored on another site.
+- **Slider buttons are accessible.** Arrows and the autoplay toggle get `type="button"` and an
+  `aria-label`, and show a `:focus-visible` outline instead of `outline: none`. The autoplay
+  toggle reads its Pause/Start labels from `data-label-*` attributes printed by PHP, so they follow
+  the theme's `webentor` translations without JS translation files.
+- **`<x-button>` without a `variant` gets `btn btn--primary`.** A missing space rendered
+  `btnbtn--primary`, so those buttons had neither class and no button styling.
+- Consumer migration: `pnpm up @webikon/webentor-core` and `composer update webikon/webentor-core`
+  within `^0.15` (Composer pulls in `enshrined/svg-sanitize`). To translate core's frontend strings
+  (slider labels, breadcrumbs, 404, post card), apply the theme 2.1.11 `translate:pot` change.
+  Multisite-global-media projects hook `webentor/image_alt` to read the alt from the media site.
+
 ## 0.15.12
 
 - **Cloudinary transformation params contain no literal commas.** Naive `srcset` parsers (some

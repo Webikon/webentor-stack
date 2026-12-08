@@ -1,0 +1,9 @@
+{
+  "name": "webentor-theme-v2",
+  "version": "2.1.10",
+  "scripts": {
+    "translate": "pnpm build && pnpm translate:pot && pnpm translate:update",
+    "translate:pot": "wp i18n make-pot . ./resources/languages/webentor.pot --include=\"parts,templates,app,resources\" --skip-block-json",
+    "translate:update": "for file in ./resources/languages/*.po; do wp i18n update-po ./resources/languages/webentor.pot $file; done"
+  }
+}

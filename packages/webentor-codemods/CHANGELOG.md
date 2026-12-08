@@ -1,5 +1,11 @@
 # Webentor Codemods Changelog
 
+## 0.3.4
+
+- Add the `starter-2.1.11` migration (starter/theme **2.1.10 → 2.1.11**): adds the
+  `webentor-core` vendor paths to the theme's `translate:pot` include list when the script is
+  still the stock one, and syncs the 2.1.11 changelogs.
+
 ## 0.3.3
 
 - Add the `starter-2.1.4` migration (starter/theme **2.1.3 → 2.1.4**, Gravity Forms on the official

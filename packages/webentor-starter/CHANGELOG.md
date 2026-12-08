@@ -1,5 +1,17 @@
 # Webentor Starter Changelog
 
+### 2.1.11
+
+- **Core's frontend strings reach the theme's translation catalog.** The theme's `translate:pot`
+  now also scans `vendor/webikon/webentor-core/{app,resources}`, so slider labels, breadcrumbs,
+  the 404 page and post cards land in `webentor.pot` and can be translated in the `.po` files
+  (and in Loco, which skips `vendor/` itself). The vendor paths come first: `make-pot` uses the
+  first include that matches, and a plain `app` would let the default `vendor` exclude win.
+- `webentor-core` **0.15.13** (security fixes, see the core changelog) is in range of `^0.15`.
+- **Consumer migration:** `pnpm dlx @webikon/webentor-codemods run starter-2.1.11 --apply`
+  (rewrites `translate:pot` if it is still the stock one), then `pnpm translate` in the theme.
+  Update core with `composer update webikon/webentor-core` and `pnpm up @webikon/webentor-core`.
+
 ### 2.1.10
 
 - **Security updates.** The theme locks Symfony 7.4.23 (runtime through Acorn: http-foundation,
