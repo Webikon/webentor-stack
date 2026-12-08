@@ -1,6 +1,6 @@
 {
   "name": "@webikon/webentor-theme",
-  "version": "2.1.10",
+  "version": "2.1.11",
   "private": true,
   "engines": {
     "node": ">=24.0.0"
@@ -13,7 +13,7 @@
     "lint:js": "eslint resources/scripts resources/blocks",
     "lint:css": "stylelint \"resources/**/*.{vue,css,sass,scss,less}\"",
     "translate": "pnpm build && pnpm translate:pot && pnpm translate:update",
-    "translate:pot": "wp i18n make-pot . ./resources/languages/webentor.pot --include=\"parts,templates,app,resources\" --skip-block-json",
+    "translate:pot": "wp i18n make-pot . ./resources/languages/webentor.pot --include=\"vendor/webikon/webentor-core/app,vendor/webikon/webentor-core/resources,parts,templates,app,resources\" --skip-block-json",
     "translate:update": "wp i18n update-po ./resources/languages/webentor.pot ./resources/languages",
     "translate:compile": "pnpm translate:mo && pnpm translate:js",
     "translate:js": "wp i18n make-json ./resources/languages --pretty-print",

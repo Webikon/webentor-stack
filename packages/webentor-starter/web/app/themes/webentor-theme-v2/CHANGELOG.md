@@ -1,5 +1,10 @@
 # Webentor Theme Changelog
 
+### Version 2.1.11
+
+- `translate:pot` also extracts `webentor-core`'s frontend strings from `vendor/`, so they can be
+  translated in the theme's `.po` files. See the starter changelog for the migration.
+
 ### Version 2.1.10
 
 - Security updates: Symfony 7.4.23 (runtime, via Acorn), Vite 8.3.7 and patched transitive dev deps.

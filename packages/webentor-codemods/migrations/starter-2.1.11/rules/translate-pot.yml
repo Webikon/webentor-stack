@@ -1,0 +1,26 @@
+# Theme 2.1.11: `translate:pot` also extracts webentor-core's frontend strings.
+#
+# Only the stock 2.1.10 include list is rewritten (`--include=\"parts,templates,app,resources\"`
+# inside the script string); the rest of the command (pot path, flags) is kept as is. A
+# customized list is left alone: add the vendor paths by hand, FIRST in the list (make-pot uses
+# the first matching include, and `app` would otherwise let the default `vendor` exclude win).
+# Idempotent: the rewritten value no longer contains `include=\"parts`.
+id: translate-pot-include-core
+language: json
+files: ['**/package.json']
+rule:
+  kind: pair
+  all:
+    - has: { field: key, regex: '^"translate:pot"$' }
+    - has:
+        field: value
+        kind: string
+        regex: 'include=\\"parts,templates,app,resources\\"'
+        pattern: $V
+transform:
+  NEW:
+    replace:
+      source: $V
+      replace: 'include=\\"parts,templates,app,resources\\"'
+      by: 'include=\"vendor/webikon/webentor-core/app,vendor/webikon/webentor-core/resources,parts,templates,app,resources\"'
+fix: '"translate:pot": $NEW'

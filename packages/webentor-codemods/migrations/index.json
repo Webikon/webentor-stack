@@ -94,6 +94,22 @@
         { "entry": "changelog/theme.md", "target": "web/app/themes/*/changelog.md", "marker": "### Version 2.1.4" }
       ],
       "docs": "README.md"
+    },
+    {
+      "id": "starter-2.1.11",
+      "title": "Extract webentor-core strings into the theme's translation catalog — theme 2.1.11",
+      "description": "Rewrites the theme's stock translate:pot include list so make-pot also scans vendor/webikon/webentor-core/{app,resources}, vendor paths first (make-pot uses the first matching include). A customized list is left alone (see README). No dependency ranges moved: webentor-core stays ^0.15; 0.15.13 is an in-range patch.",
+      "appliesTo": {
+        "package": "webentor-starter",
+        "from": "2.1.10",
+        "to": "2.1.11"
+      },
+      "rules": ["rules/translate-pot.yml"],
+      "changelog": [
+        { "entry": "changelog/root.md", "target": "changelog.md", "marker": "### 2.1.11" },
+        { "entry": "changelog/theme.md", "target": "web/app/themes/*/changelog.md", "marker": "### Version 2.1.11" }
+      ],
+      "docs": "README.md"
     }
   ]
 }
