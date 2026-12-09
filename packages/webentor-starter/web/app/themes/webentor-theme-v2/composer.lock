@@ -437,6 +437,52 @@
             "time": "2025-03-06T22:45:56+00:00"
         },
         {
+            "name": "enshrined/svg-sanitize",
+            "version": "1.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/darylldoyle/svg-sanitizer.git",
+                "reference": "1976ff93c8d8a234cdd3ff99626bd43ecf11bf49"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/darylldoyle/svg-sanitizer/zipball/1976ff93c8d8a234cdd3ff99626bd43ecf11bf49",
+                "reference": "1976ff93c8d8a234cdd3ff99626bd43ecf11bf49",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": "^7.1 || ^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^6.5 || ^8.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "enshrined\\svgSanitize\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Daryll Doyle",
+                    "email": "daryll@enshrined.co.uk"
+                }
+            ],
+            "description": "An SVG sanitizer for PHP",
+            "support": {
+                "issues": "https://github.com/darylldoyle/svg-sanitizer/issues",
+                "source": "https://github.com/darylldoyle/svg-sanitizer/tree/1.1.1"
+            },
+            "time": "2026-10-20T09:45:10+00:00",
+            "published-time": "2026-10-20T09:46:58+00:00"
+        },
+        {
             "name": "fruitcake/php-cors",
             "version": "v1.4.0",
             "source": {
@@ -7301,19 +7347,20 @@
         },
         {
             "name": "webikon/webentor-core",
-            "version": "0.15.11",
+            "version": "0.15.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Webikon/webentor-core.git",
-                "reference": "2f173976c9bc416c9c30f0d67ffb30c631b8307d"
+                "reference": "5bbc629bd810dd08fb08207954c6a651f6b0a608"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Webikon/webentor-core/zipball/2f173976c9bc416c9c30f0d67ffb30c631b8307d",
-                "reference": "2f173976c9bc416c9c30f0d67ffb30c631b8307d",
+                "url": "https://api.github.com/repos/Webikon/webentor-core/zipball/5bbc629bd810dd08fb08207954c6a651f6b0a608",
+                "reference": "5bbc629bd810dd08fb08207954c6a651f6b0a608",
                 "shasum": ""
             },
             "require": {
+                "enshrined/svg-sanitize": "^1.1",
                 "kucrut/vite-for-wp": "^0.11.6"
             },
             "require-dev": {
@@ -7357,10 +7404,10 @@
             "description": "Webentor Core package",
             "homepage": "https://webikon.sk",
             "support": {
-                "source": "https://github.com/Webikon/webentor-core/tree/v0.15.11",
+                "source": "https://github.com/Webikon/webentor-core/tree/v0.15.14",
                 "issues": "https://github.com/Webikon/webentor-core/issues"
             },
-            "time": "2026-11-09T13:59:50+00:00"
+            "time": "2026-12-09T16:33:21+00:00"
         }
     ],
     "packages-dev": [
