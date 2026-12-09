@@ -53,11 +53,11 @@ $webroot_host = (env('WP_NO_SSL') == 'true' ? 'http://' : 'https://') . (!empty(
 
 /**
  * Set up our global environment constant and load its config first
- * Default: development
+ * Default: production, so a missing WP_ENV never displays errors or allows file mods
  *
  * WP_ENV and WP_ENVIRONMENT_TYPE defined in Gitlab for staging/prod
  */
-define('WP_ENV', env('WP_ENV') ?: 'development');
+define('WP_ENV', env('WP_ENV') ?: 'production');
 
 /**
  * Infer WP_ENVIRONMENT_TYPE based on WP_ENV

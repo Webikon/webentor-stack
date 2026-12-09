@@ -46,7 +46,7 @@
 
       <img
         src="{!! \Webentor\Core\get_resized_image_url($img_id, [1920, 1080]) !!}"
-        alt="{!! \Webentor\Core\get_image_alt($img_id) !!}"
+        alt="{!! esc_attr(\Webentor\Core\get_image_alt($img_id)) !!}"
         class="absolute inset-0 h-full w-full object-cover"
       >
     </picture>

@@ -1,5 +1,22 @@
 # Webentor Starter Changelog
 
+### Unreleased
+
+- **Security: the lightbox no longer runs editor-supplied HTML.** lightGallery pasted each slide's
+  caption (`data-sub-html`, link `title`, image `alt`), `alt`, `src` and `srcset` into HTML
+  unescaped and loaded `data-iframe` URLs, all of which a Contributor can set. `_lightbox.ts` now
+  rebuilds every slide from escaped values: captions as text, http(s) image URLs only, no iframes.
+- **Security: hero banner `alt` is escaped** (`esc_attr()`), so a quote in the alt text can't add
+  event handlers.
+- **Hardening:** a missing `WP_ENV` now means `production` (as in upstream Bedrock), not
+  `development` with errors on screen. The `?author=` block also catches encoded names
+  (`?%61uthor=1`), and the users sitemap is off, since it listed usernames. The theme locks
+  Symfony 7.4.24+ (http-kernel and routing advisories).
+- **Consumer check (manual):** port `_lightbox.ts`, the hero `alt` and `webikon-security.php`,
+  and check that each production `.env` sets `WP_ENV`. `WP_HOME` comes from the request's Host
+  header, so make sure nginx doesn't route unknown hosts to the site (a catch-all default server),
+  or password-reset emails can be sent with a forged host.
+
 ### 2.1.11
 
 - **Core's frontend strings reach the theme's translation catalog.** The theme's `translate:pot`
