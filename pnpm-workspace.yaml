@@ -1,3 +1,7 @@
 packages:
   - 'packages/*'
   - 'docs'
+
+# Exact-pinned by @typescript-eslint/typescript-estree 6 (via @10up/block-components); same-major ReDoS fixes
+overrides:
+  'minimatch@9': '^9.0.9'

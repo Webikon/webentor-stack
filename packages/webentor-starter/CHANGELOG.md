@@ -1,6 +1,6 @@
 # Webentor Starter Changelog
 
-### Unreleased
+### 2.1.12
 
 - **Security: the lightbox no longer runs editor-supplied HTML.** lightGallery pasted each slide's
   caption (`data-sub-html`, link `title`, image `alt`), `alt`, `src` and `srcset` into HTML
@@ -12,10 +12,19 @@
   `development` with errors on screen. The `?author=` block also catches encoded names
   (`?%61uthor=1`), and the users sitemap is off, since it listed usernames. The theme locks
   Symfony 7.4.24+ (http-kernel and routing advisories).
-- **Consumer check (manual):** port `_lightbox.ts`, the hero `alt` and `webikon-security.php`,
-  and check that each production `.env` sets `WP_ENV`. `WP_HOME` comes from the request's Host
-  header, so make sure nginx doesn't route unknown hosts to the site (a catch-all default server),
-  or password-reset emails can be sent with a forged host.
+- **`SENTRY_DISABLED=true` now turns Sentry off.** It was defined but nothing read it; the Sentry
+  DSNs are now left undefined when it is set, so the plugin never starts.
+- **Dev dependencies:** the theme lock drops the critical `cross-spawn` and the high `rollup`,
+  `webpack` and `minimatch` advisories (`pnpm.overrides` keeps `minimatch@9` patched, which
+  `@typescript-eslint/typescript-estree` 6 pins exactly). The 9 moderates left wait on upstream
+  (`blade-formatter`'s `glob`, `uuid` in `@wordpress/components` types).
+- **Consumer migration:** `pnpm dlx @webikon/webentor-codemods run starter-2.1.12 --apply`
+  ports `_lightbox.ts`, the hero `alt`, `webikon-security.php`, the `WP_ENV` default, the
+  Sentry DSN check and the theme's `minimatch@9` override when they are still the stock code;
+  port a customized file by hand. Before applying, check that every environment sets `WP_ENV`.
+  Then `pnpm install` and `composer update 'symfony/*' webikon/webentor-core` in the theme.
+  `WP_HOME` comes from the request's Host header, so make sure nginx doesn't route unknown hosts
+  to the site (a catch-all default server), or password-reset emails can carry a forged host.
 
 ### 2.1.11
 

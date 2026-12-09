@@ -163,11 +163,11 @@ Config::define('WP_REDIS_SELECTIVE_FLUSH', env('WP_REDIS_SELECTIVE_FLUSH') ?? tr
  * Define SENTRY vars.
  */
 $sentry_php_dsn = env('WP_SENTRY_PHP_DSN') ?: env('SENTRY_PHP_DSN') ?: env('SENTRY_DSN_PHP');
-if ($sentry_php_dsn) {
+if ($sentry_php_dsn && !env('SENTRY_DISABLED')) {
     Config::define('WP_SENTRY_PHP_DSN', $sentry_php_dsn);
 }
 $sentry_js_dsn = env('WP_SENTRY_BROWSER_DSN') ?: env('SENTRY_BROWSER_DSN') ?: env('SENTRY_DSN_JS');
-if ($sentry_js_dsn) {
+if ($sentry_js_dsn && !env('SENTRY_DISABLED')) {
     Config::define('WP_SENTRY_BROWSER_DSN', $sentry_js_dsn);
 }
 Config::define('SENTRY_DISABLED', env('SENTRY_DISABLED') ?? false);

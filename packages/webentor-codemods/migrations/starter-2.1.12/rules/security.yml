@@ -1,0 +1,94 @@
+# Starter 2.1.12 security fixes in consumer-owned files. Each rule targets the stock code only
+# and is idempotent: the rewritten code no longer matches.
+
+# Hero banner: escape the alt text, so a quote can't add attributes. Blade parses as
+# error-tolerant PHP; a qualified call only matches by kind + regex, not by pattern.
+id: hero-alt-esc-attr
+language: php
+files: ['**/b-hero-banner/view.blade.php']
+rule:
+  kind: function_call_expression
+  regex: '^\\Webentor\\Core\\get_image_alt\(\$img_id\)$'
+  not:
+    inside: { kind: function_call_expression, regex: '^esc_attr\(', stopBy: end }
+fix: esc_attr(\Webentor\Core\get_image_alt($img_id))
+---
+# ?author=N block: $_GET is decoded, so `?%61uthor=1` no longer slips past the raw
+# QUERY_STRING regex. Not $_REQUEST: the comment form POSTs an `author` field.
+# kind + regex because `$_SERVER` in a pattern would be read as a metavariable; the fix goes
+# through a transform (`$$` = a literal `$`) for the same reason.
+id: author-enum-get
+language: php
+files: ['**/mu-plugins/webikon-security.php']
+rule:
+  all:
+    - kind: binary_expression
+      regex: "^isset\\(\\$_SERVER\\['QUERY_STRING'\\]\\) && preg_match\\('/author=\\(\\[0-9\\]\\*\\)/i', \\$_SERVER\\['QUERY_STRING'\\]\\)$"
+    - pattern: $COND
+transform:
+  NEW:
+    replace:
+      source: $COND
+      replace: '(?s)^.*$'
+      by: "isset($$_GET['author'])"
+fix: $NEW
+---
+# Users sitemap lists every author archive URL (= username). Added at load time: WordPress
+# registers sitemap providers on `init` 10, before the plugin's own `init` callback.
+id: users-sitemap-off
+language: php
+files: ['**/mu-plugins/webikon-security.php']
+rule:
+  kind: namespace_definition
+  regex: '^namespace Webikon;$'
+  not:
+    inside: { kind: program, has: { regex: wp_sitemaps_add_provider, stopBy: end } }
+fix: |-
+  namespace Webikon;
+
+  // The users sitemap lists every author's archive URL (= username). Added at load time:
+  // WordPress registers sitemap providers on `init` 10, before this plugin's `init` callback.
+  add_filter('wp_sitemaps_add_provider', fn ($provider, $name) => $name === 'users' ? false : $provider, 10, 2);
+---
+# A missing WP_ENV means production (as in upstream Bedrock), so it never displays errors.
+id: wp-env-default-production
+language: php
+files: ['**/config/application.php']
+rule:
+  pattern: "define('WP_ENV', env('WP_ENV') ?: 'development')"
+fix: "define('WP_ENV', env('WP_ENV') ?: 'production')"
+---
+id: wp-env-default-comment
+language: php
+files: ['**/config/application.php']
+rule:
+  all:
+    - kind: comment
+      regex: 'Default: development\n'
+      precedes: { regex: "^define\\('WP_ENV'" }
+    - pattern: $C
+transform:
+  NEW:
+    replace:
+      source: $C
+      replace: 'Default: development'
+      by: 'Default: production, so a missing WP_ENV never displays errors or allows file mods'
+fix: $NEW
+---
+# SENTRY_DISABLED was defined but never read; withholding the DSNs keeps the plugin from starting
+id: sentry-disabled-gates-dsn
+language: php
+files: ['**/config/application.php']
+rule:
+  all:
+    - kind: parenthesized_expression
+      regex: '^\(\$sentry_(php|js)_dsn\)$'
+      inside: { kind: if_statement }
+    - pattern: $COND
+transform:
+  NEW:
+    replace:
+      source: $COND
+      replace: '\)$'
+      by: " && !env('SENTRY_DISABLED'))"
+fix: $NEW

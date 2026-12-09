@@ -1,6 +1,5 @@
 import lightGallery from 'lightgallery';
 import { LightGallerySettings } from 'lightgallery/lg-settings';
-import { LightGallery } from 'lightgallery/lightgallery';
 
 /**
  * Initialize LightGallery lightbox.
@@ -64,7 +63,7 @@ const safeUrl = (value = ''): string => {
  * as markup, plus `data-iframe` / `data-sub-html-url` remote content. Editors without
  * unfiltered_html control all of these, so keep only an allowlisted, escaped slide model.
  */
-function sanitizeSlides(gallery: LightGallery): void {
+function sanitizeSlides(gallery: ReturnType<typeof lightGallery>): void {
   gallery.galleryItems = gallery.galleryItems.map((slide) => ({
     src: safeUrl(slide.src),
     thumb: safeUrl(slide.thumb),
