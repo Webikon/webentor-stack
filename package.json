@@ -32,9 +32,8 @@
     "prepare": "husky || true"
   },
   "devDependencies": {
-    "husky": "^9.1.7",
     "@playwright/test": "^1.58.2",
-    "@wordpress/e2e-test-utils-playwright": "^1.41.0"
+    "husky": "^9.1.7"
   },
   "packageManager": "pnpm@10.15.1"
 }

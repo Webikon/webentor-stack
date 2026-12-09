@@ -1,5 +1,13 @@
 # Webentor Codemods Changelog
 
+## 0.3.5
+
+- Add the `starter-2.1.12` migration (starter/theme **2.1.11 → 2.1.12**): escapes lightbox slides
+  (`_lightbox.ts`) and the hero `alt`, catches encoded `?author=` requests and turns the users
+  sitemap off (`webikon-security.php`), defaults `WP_ENV` to `production` and makes
+  `SENTRY_DISABLED` withhold the Sentry DSNs (`config/application.php`), and adds the theme's
+  `minimatch@9` override. Stock code only; the `customized/` fixture guards the no-op path.
+
 ## 0.3.4
 
 - Add the `starter-2.1.11` migration (starter/theme **2.1.10 → 2.1.11**): adds the

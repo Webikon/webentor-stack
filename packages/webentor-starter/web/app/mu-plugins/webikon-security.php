@@ -14,6 +14,10 @@
 
 namespace Webikon;
 
+// The users sitemap lists every author's archive URL (= username). Added at load time:
+// WordPress registers sitemap providers on `init` 10, before this plugin's `init` callback.
+add_filter('wp_sitemaps_add_provider', fn ($provider, $name) => $name === 'users' ? false : $provider, 10, 2);
+
 add_action('init', function () {
     // Disable XMLRPC
     add_filter('xmlrpc_enabled', '__return_false');
@@ -59,8 +63,9 @@ add_action('init', function () {
 
     // Fix user enumeration
     if (!is_admin()) {
-        // default URL format
-        if (isset($_SERVER['QUERY_STRING']) && preg_match('/author=([0-9]*)/i', $_SERVER['QUERY_STRING'])) {
+        // default URL format; $_GET is decoded, so `?%61uthor=1` doesn't slip past a raw QUERY_STRING regex.
+        // Not $_REQUEST: the comment form POSTs an `author` field.
+        if (isset($_GET['author'])) {
             wp_redirect(get_option('home'), 302);
             exit;
         }

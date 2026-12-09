@@ -53,11 +53,11 @@ $webroot_host = (env('WP_NO_SSL') == 'true' ? 'http://' : 'https://') . (!empty(
 
 /**
  * Set up our global environment constant and load its config first
- * Default: development
+ * Default: production, so a missing WP_ENV never displays errors or allows file mods
  *
  * WP_ENV and WP_ENVIRONMENT_TYPE defined in Gitlab for staging/prod
  */
-define('WP_ENV', env('WP_ENV') ?: 'development');
+define('WP_ENV', env('WP_ENV') ?: 'production');
 
 /**
  * Infer WP_ENVIRONMENT_TYPE based on WP_ENV
@@ -163,11 +163,11 @@ Config::define('WP_REDIS_SELECTIVE_FLUSH', env('WP_REDIS_SELECTIVE_FLUSH') ?? tr
  * Define SENTRY vars.
  */
 $sentry_php_dsn = env('WP_SENTRY_PHP_DSN') ?: env('SENTRY_PHP_DSN') ?: env('SENTRY_DSN_PHP');
-if ($sentry_php_dsn) {
+if ($sentry_php_dsn && !env('SENTRY_DISABLED')) {
     Config::define('WP_SENTRY_PHP_DSN', $sentry_php_dsn);
 }
 $sentry_js_dsn = env('WP_SENTRY_BROWSER_DSN') ?: env('SENTRY_BROWSER_DSN') ?: env('SENTRY_DSN_JS');
-if ($sentry_js_dsn) {
+if ($sentry_js_dsn && !env('SENTRY_DISABLED')) {
     Config::define('WP_SENTRY_BROWSER_DSN', $sentry_js_dsn);
 }
 Config::define('SENTRY_DISABLED', env('SENTRY_DISABLED') ?? false);

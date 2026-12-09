@@ -1,0 +1,21 @@
+# Complete theme manifest delta since starter-v2.1.11 (`git diff starter-v2.1.11 -- <theme>/{package,composer}.json`):
+# only the pnpm override below. @typescript-eslint/typescript-estree 6 pins minimatch 9.0.3
+# exactly (ReDoS advisories), so no in-range update reaches it. Inserted after `packageManager`;
+# a manifest that already has a `pnpm` key is left alone (see README).
+id: deps-theme-pnpm-override-minimatch
+language: json
+files: ['**/themes/*/package.json']
+rule:
+  kind: pair
+  has: { field: key, regex: '^"packageManager"$' }
+  inside:
+    kind: object
+    not: { has: { kind: pair, has: { field: key, regex: '^"pnpm"$' } } }
+  pattern: $P
+fix: |-
+  $P,
+  "pnpm": {
+    "overrides": {
+      "minimatch@9": "^9.0.9"
+    }
+  }

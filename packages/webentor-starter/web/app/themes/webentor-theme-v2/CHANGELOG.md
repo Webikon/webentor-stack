@@ -1,5 +1,11 @@
 # Webentor Theme Changelog
 
+### Version 2.1.12
+
+- Security: the lightbox rebuilds every slide from escaped values and the hero `alt` is escaped.
+  Symfony 7.4.24+ and patched dev dependencies (`minimatch@9` override). See the starter
+  changelog for the migration.
+
 ### Version 2.1.11
 
 - `translate:pot` also extracts `webentor-core`'s frontend strings from `vendor/`, so they can be

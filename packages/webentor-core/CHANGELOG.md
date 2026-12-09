@@ -1,5 +1,35 @@
 # Webentor Core Changelog
 
+## 0.15.14
+
+- **No more double-encoded attribute text.** The l-section image `alt` and video label and the
+  site-logo `title` print through `esc_attr()` like WordPress core does, so already-encoded text
+  (`Tom &amp; Jerry`, texturized titles, the site name) no longer renders as `Tom &amp;amp; Jerry`.
+  The search input `value` reads the raw query (`get_search_query(false)`) and escapes it once.
+- **Security: editor-entered links go through `esc_url()`.** `e-image`, `e-icon-picker` and
+  `l-flexible-container` printed the link URL with `{{ }}`, which does not stop `javascript:`
+  URLs, so anyone who can edit a block could run script in the browser of whoever clicks it. A link with a
+  disallowed scheme is now dropped and the block renders unlinked.
+- **Security: more Contributor-level XSS closed.** WordPress's kses filtering of block attributes
+  strips tags but not quotes or `?`, so these could still inject attributes: the `e-icon-picker`
+  icon name (sage-svg prints its class raw; names may only use letters, digits, `.`, `_`, `-`),
+  `customTypography` on `core/post-title` (now added with the HTML tag processor), and the
+  post-card link, which can be the ACF `external_url` text field (now `esc_url()`, so
+  `javascript:` renders unlinked).
+- **Security: query loops only show viewable post types.** `e-query-loop` and
+  `e-picker-query-loop` passed `postType` straight to `WP_Query`, so raw block JSON could list
+  published posts of private types (e.g. WooCommerce coupon codes). Same check as `core/query`.
+- **Accordion, tab and 404 button titles render their formatting.** These RichText titles were
+  printed with `{{ }}`, so `&` showed as `&amp;` and bold/italic as literal tags; they now go
+  through `wp_kses_post()`. The `e-tabs` init event quotes the tab id, which threw a
+  `ReferenceError` for slugs like `my-tab`.
+- Hardening: the l-section overlay colour must be a hex colour, the icon-picker width/height are
+  numbers, and the Cloudinary `<source srcset>` is escaped.
+- Dev tooling: `glob` 14 and patched transitive build/lint deps (no runtime change).
+- **Consumer check (manual):** grep theme views for the same two sinks and fix real hits:
+  `="{!! … !!}"` printing editor/ACF values into an attribute (use `esc_attr()`/`esc_url()`), and
+  `href="{{ … }}"` with an editor/ACF URL (use `{!! esc_url(…) !!}`; `{{ }}` would double-encode it).
+
 ## 0.15.13
 
 - **Security: block attributes are escaped in HTML attributes.** `<x-button>` escapes `title` and

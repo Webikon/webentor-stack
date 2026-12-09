@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0aef7198173a458dfcd93cb2803068c1",
+    "content-hash": "5285fd0f5a60a94d0062427ae4484fda",
     "packages": [
         {
             "name": "cloudflare/cf-ip-rewrite",
