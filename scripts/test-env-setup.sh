@@ -111,6 +111,8 @@ MU_DEST="$TEST_SITE_DIR/web/app/mu-plugins"
 mkdir -p "$TEST_SITE_DIR/web/app"
 rm -rf "$MU_DEST"
 cp -R "$MU_SRC" "$MU_DEST"
+# Test-only helpers the E2E specs rely on (e.g. render counting).
+cp "$ROOT_DIR"/tests/e2e/mu-plugins/*.php "$MU_DEST/"
 info "Copied mu-plugins."
 
 # Copy web/index.php (Bedrock WP bootstrapper)
