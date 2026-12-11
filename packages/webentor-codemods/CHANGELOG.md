@@ -1,5 +1,12 @@
 # Webentor Codemods Changelog
 
+## 0.3.6
+
+- Add the `0.16.0` migration (webentor-core **0.15 → 0.16**, starter/theme 2.2.0): raises the theme's
+  `webentor-core` constraints from `^0.15` to `^0.16` (composer) and `^0.16.0` (npm). Only a
+  `^0.15` range in the dependency sections is rewritten; the `customized/` fixture guards
+  pinned and dev constraints, `conflict` and `pnpm.overrides`.
+
 ## 0.3.5
 
 - Add the `starter-2.1.12` migration (starter/theme **2.1.11 → 2.1.12**): escapes lightbox slides

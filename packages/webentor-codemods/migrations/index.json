@@ -126,6 +126,22 @@
         { "entry": "changelog/theme.md", "target": "web/app/themes/*/changelog.md", "marker": "### Version 2.1.12" }
       ],
       "docs": "README.md"
+    },
+    {
+      "id": "0.16.0",
+      "title": "Upgrade consumer theme to webentor-core 0.16.0 (nested blocks render once) — theme 2.2.0",
+      "description": "Raises the theme's webentor-core constraints from ^0.15 to ^0.16 (composer) and ^0.16.0 (npm): core 0.16.0 is a minor release outside ^0.15. Only a ^0.15 range in require/require-dev or dependencies/devDependencies/peerDependencies is rewritten; pinned, dev or already-bumped constraints are left alone (see README).",
+      "appliesTo": {
+        "package": "webentor-core",
+        "from": "0.15.0",
+        "to": "0.16.0"
+      },
+      "rules": ["rules/deps.yml"],
+      "changelog": [
+        { "entry": "changelog/root.md", "target": "changelog.md", "marker": "### 2.2.0" },
+        { "entry": "changelog/theme.md", "target": "web/app/themes/*/changelog.md", "marker": "### Version 2.2.0" }
+      ],
+      "docs": "README.md"
     }
   ]
 }

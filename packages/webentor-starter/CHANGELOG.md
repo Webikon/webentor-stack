@@ -1,5 +1,16 @@
 # Webentor Starter Changelog
 
+### 2.2.0
+
+- **`webentor-core` 0.16.** The theme requires `^0.16`: nested blocks render once instead of
+  once per ancestor (57–74% fewer block renders on block-heavy pages), and `render_block`
+  filters, including "Hide block", now reach nested Webentor blocks. A nested block marked
+  hidden is now hidden on the frontend. Requires WordPress 6.8+.
+- **Consumer migration:** `pnpm dlx @webikon/webentor-codemods run 0.16.0 --apply`
+  raises the theme's `^0.15` core constraints, then `composer update webikon/webentor-core`,
+  `pnpm install` and `wp acorn optimize:clear` in the theme. Custom blocks that render their
+  children per item themselves should set `supports.webentor.skipInnerBlocks: true`.
+
 ### 2.1.12
 
 - **Security: the lightbox no longer runs editor-supplied HTML.** lightGallery pasted each slide's

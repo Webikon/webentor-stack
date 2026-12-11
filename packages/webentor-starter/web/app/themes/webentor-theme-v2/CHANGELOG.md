@@ -1,5 +1,10 @@
 # Webentor Theme Changelog
 
+### Version 2.2.0
+
+- `webentor-core` `^0.16`: nested blocks render once. See the starter changelog for the
+  migration.
+
 ### Version 2.1.12
 
 - Security: the lightbox rebuilds every slide from escaped values and the hero `alt` is escaped.

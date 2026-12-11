@@ -4,6 +4,7 @@
 
 | starterVersion | themeVersion | coreVersion | configsVersion | setupCliVersion | php | node |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2.2.0 | 2.2.0 | 0.16.0 | 1.1.1 | 1.4.0 | >=8.3 | >=24 |
 | 2.1.12 | 2.1.12 | 0.16.0 | 1.1.1 | 1.4.0 | >=8.3 | >=24 |
 | 2.1.12 | 2.1.12 | 0.15.14 | 1.1.1 | 1.4.0 | >=8.3 | >=24 |
 | 2.1.11 | 2.1.11 | 0.15.13 | 1.1.1 | 1.4.0 | >=8.3 | >=24 |
@@ -45,7 +46,7 @@
 | Composer | 2.x | latest 2.x | Composer 1.x is not supported |
 | Node.js | 20 LTS | 20 LTS | Node 22 LTS is also supported |
 | pnpm | 10.15.1 | latest 10.x | Specified in root `package.json` `packageManager` field |
-| WordPress | 6.4 | latest 6.x | Full site editing / block themes require WP 6.0+ |
+| WordPress | 6.8 | latest 6.x | Full site editing / block themes require WP 6.0+ |
 | Bedrock | 1.24+ | latest | Required for PHP 8.3 compatibility |
 | Sage | 10 | 10 | Sage 9 is not supported |
 | ACF | 6.x | latest 6.x | Required for ACF Composer integration |

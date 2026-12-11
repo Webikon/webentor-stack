@@ -1,0 +1,37 @@
+# Complete theme manifest delta since starter-v2.1.12 (`git diff starter-v2.1.12 -- <theme>/{package,composer}.json`):
+# only the webentor-core ranges (0.16.0 is a minor, outside ^0.15). Only a ^0.15 range in a
+# root-level dependency section is rewritten: `conflict`, `pnpm.overrides` and pinned, dev or already-bumped
+# constraints are left alone, and re-runs are no-ops.
+id: deps-webentor-core-npm
+language: json
+files: ['**/themes/*/package.json']
+rule:
+  kind: pair
+  all:
+    - has: { field: key, regex: '^"@webikon/webentor-core"$' }
+    - has: { field: value, kind: string, regex: '^"\^0\.15(\.\d+)*"$' }
+  inside:
+    kind: object
+    inside:
+      kind: pair
+      has: { field: key, regex: '^"(dependencies|devDependencies|peerDependencies)"$' }
+      # root-level section only, not an inline repository package or a nested override
+      inside: { kind: object, inside: { kind: document } }
+fix: '"@webikon/webentor-core": "^0.16.0"'
+---
+id: deps-webentor-core-composer
+language: json
+files: ['**/themes/*/composer.json']
+rule:
+  kind: pair
+  all:
+    - has: { field: key, regex: '^"webikon/webentor-core"$' }
+    - has: { field: value, kind: string, regex: '^"\^0\.15(\.\d+)*"$' }
+  inside:
+    kind: object
+    inside:
+      kind: pair
+      has: { field: key, regex: '^"(require|require-dev)"$' }
+      # root-level section only, not an inline repository package or a nested override
+      inside: { kind: object, inside: { kind: document } }
+fix: '"webikon/webentor-core": "^0.16"'
