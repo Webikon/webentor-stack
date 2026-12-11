@@ -26,6 +26,12 @@ Registration: Core auto-discovers and registers blocks and FE assets.
 
 Enable under `supports.webentor` in `block.json`. See [Responsive settings](../concepts/responsive-settings.md).
 
+## Blocks that render their own inner blocks
+
+If a block's view renders its inner blocks itself (for example once per post in a query loop),
+set `supports.webentor.skipInnerBlocks: true` in `block.json`. WordPress then skips its own
+render of the inner blocks, and `innerBlocksContent` is empty.
+
 ## Override views in theme
 
 Create `resources/views/blocks/<slug>/view.blade.php` in your theme to replace Core’s Blade view.

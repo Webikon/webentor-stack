@@ -197,3 +197,37 @@ export const BREAKPOINTS = {
   xl: 1200,
   '2xl': 1600,
 } as const;
+
+// ---------------------------------------------------------------------------
+// Nested render: inner blocks come from WordPress's single render pass
+// ---------------------------------------------------------------------------
+
+const nestedGridAttrs = {
+  anchor: 'e2e-nested-grid',
+  layout: { display: { value: { basic: 'grid' } } },
+  flexItem: { 'flex-grow': { value: { basic: 'grow' } } },
+};
+
+const nestedGridItemAttrs = {
+  anchor: 'e2e-nested-grid-item',
+  gridItem: { 'grid-col-span': { value: { basic: 'col-span-2' } } },
+};
+
+/**
+ * section (flex) > container (grid, flex item) > container (grid item) > two paragraphs.
+ * Item classes depend on the parent's display, so they only appear if the
+ * parent block reaches the child's render.
+ */
+export const NESTED_RENDER = {
+  content: `<!-- wp:webentor/l-section {"layout":{"display":{"value":{"basic":"flex"}}}} -->
+<!-- wp:webentor/l-flexible-container ${JSON.stringify(nestedGridAttrs)} -->
+<!-- wp:webentor/l-flexible-container ${JSON.stringify(nestedGridItemAttrs)} -->
+<!-- wp:paragraph --><p>Nested first</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Nested second</p><!-- /wp:paragraph -->
+<!-- /wp:webentor/l-flexible-container -->
+<!-- /wp:webentor/l-flexible-container -->
+<!-- /wp:webentor/l-section -->`,
+  gridClasses: ['grid', 'grow'],
+  gridItemClasses: ['col-span-2'],
+};
