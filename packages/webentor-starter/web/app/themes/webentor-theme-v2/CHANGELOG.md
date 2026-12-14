@@ -1,5 +1,10 @@
 # Webentor Theme Changelog
 
+### Version 2.2.1
+
+- Locks `webentor-core` 0.16.2 (query-loop ordering and sticky posts, button escaping, hidden
+  tabs). See the starter changelog.
+
 ### Version 2.2.0
 
 - `webentor-core` `^0.16`: nested blocks render once. See the starter changelog for the

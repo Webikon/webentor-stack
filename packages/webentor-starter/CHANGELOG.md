@@ -1,5 +1,16 @@
 # Webentor Starter Changelog
 
+### 2.2.1
+
+- **The theme locks `webentor-core` 0.16.2** (npm range `^0.16.2`), so new projects start on the
+  0.16 fixes: `e-query-loop` keeps plugin post ordering (Simple Custom Post Order), button URLs no
+  longer double-encode `&`, query loops stop prepending sticky posts, button labels keep a
+  plain-text `<`, and hidden tabs drop their nav button. See the core changelog.
+- **Consumer migration:** none beyond the core patch. In the theme run `pnpm up @webikon/webentor-core`,
+  `composer update webikon/webentor-core` and `wp acorn optimize:clear`. Drop any theme
+  `webentor/query_loop_args` filter that only restored ordering or set `ignore_sticky_posts`, and
+  any `core-components/button/button.blade.php` override that is a stock copy of core's.
+
 ### 2.2.0
 
 - **`webentor-core` 0.16.** The theme requires `^0.16`: nested blocks render once instead of
