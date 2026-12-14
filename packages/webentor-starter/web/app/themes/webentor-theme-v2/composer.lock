@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "15c9f91cb5cc8fae3e7c2a98b2e2605b",
+    "content-hash": "e401b725c57479d9519689b3d1f9c798",
     "packages": [
         {
             "name": "brick/math",
@@ -7347,16 +7347,16 @@
         },
         {
             "name": "webikon/webentor-core",
-            "version": "0.16.2",
+            "version": "0.16.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Webikon/webentor-core.git",
-                "reference": "290949835e4df6dd7d563fb7b3b50268dd717c24"
+                "reference": "015e85e48ccd58277c08289a049ede4bc0686b27"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Webikon/webentor-core/zipball/290949835e4df6dd7d563fb7b3b50268dd717c24",
-                "reference": "290949835e4df6dd7d563fb7b3b50268dd717c24",
+                "url": "https://api.github.com/repos/Webikon/webentor-core/zipball/015e85e48ccd58277c08289a049ede4bc0686b27",
+                "reference": "015e85e48ccd58277c08289a049ede4bc0686b27",
                 "shasum": ""
             },
             "require": {
@@ -7404,10 +7404,10 @@
             "description": "Webentor Core package",
             "homepage": "https://webikon.sk",
             "support": {
-                "source": "https://github.com/Webikon/webentor-core/tree/v0.16.2",
+                "source": "https://github.com/Webikon/webentor-core/tree/v0.16.3",
                 "issues": "https://github.com/Webikon/webentor-core/issues"
             },
-            "time": "2026-12-13T14:48:21+00:00"
+            "time": "2026-12-14T12:22:30+00:00"
         }
     ],
     "packages-dev": [

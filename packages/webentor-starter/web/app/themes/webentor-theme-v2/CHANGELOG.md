@@ -1,5 +1,10 @@
 # Webentor Theme Changelog
 
+### Version 2.2.2
+
+- Locks `webentor-core` 0.16.3 (no more mbstring deprecation from `@sliderContent`). See the
+  starter changelog.
+
 ### Version 2.2.1
 
 - Locks `webentor-core` 0.16.2 (query-loop ordering and sticky posts, button escaping, hidden
