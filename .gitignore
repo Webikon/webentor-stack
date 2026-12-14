@@ -11,7 +11,7 @@ dist/
 
 # Local working notes and generated audit reports (never committed)
 /tasks/
-/packages/webentor-starter/reports/
+/packages/*/reports/
 /test-site/reports/
 
 # Playwright
