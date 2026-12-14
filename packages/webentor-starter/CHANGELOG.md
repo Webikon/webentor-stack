@@ -1,5 +1,14 @@
 # Webentor Starter Changelog
 
+### 2.2.2
+
+- **The theme locks `webentor-core` 0.16.3** (npm range `^0.16.3`): `@sliderContent` no longer
+  logs the PHP 8.2+ mbstring `HTML-ENTITIES` deprecation on every slider render. See the core
+  changelog.
+- **Consumer migration:** none beyond the core patch. In the theme run `pnpm up @webikon/webentor-core`,
+  `composer update webikon/webentor-core` and `wp acorn optimize:clear` (compiled views keep the
+  old directive code until then).
+
 ### 2.2.1
 
 - **The theme locks `webentor-core` 0.16.2** (npm range `^0.16.2`), so new projects start on the

@@ -58,8 +58,8 @@ importers:
         specifier: ^1.1.1
         version: 1.1.1(40c84c5a466d6daaf7e83df610b0f077)
       '@webikon/webentor-core':
-        specifier: ^0.16.2
-        version: 0.16.2
+        specifier: ^0.16.3
+        version: 0.16.3
       '@wordpress/block-editor':
         specifier: ^16.0.0
         version: 16.2.0(@date-fns/tz@1.5.0)(@emotion/is-prop-valid@1.4.0)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(lightningcss@1.33.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(stylelint@17.15.0(typescript@5.9.3))(vite@8.3.7(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
@@ -1438,8 +1438,8 @@ packages:
       vite:
         optional: true
 
-  '@webikon/webentor-core@0.16.2':
-    resolution: {integrity: sha512-TnI1NwFn77ygDZtV/XNwQ+tAP9BKPr32PfXU8clZ5QytbEiDYT2Ig/On61H6H/rWKTARs980tTlekY3k8PdJdQ==}
+  '@webikon/webentor-core@0.16.3':
+    resolution: {integrity: sha512-Bq5QwKYYZp27/VdsMGGZIsS4GC5jt7VuwAEe59A0Ym1Cvb9u+wNjWeORgZslAkgFFZI2jvKZk6uEbQu0nqETwg==}
     engines: {node: '>=24.0.0'}
 
   '@wordpress/a11y@4.56.0':
@@ -5821,7 +5821,7 @@ snapshots:
       '@vitejs/plugin-react': 6.1.1(vite@8.3.7(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))
       vite: 8.3.7(@types/node@26.6.12)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1)
 
-  '@webikon/webentor-core@0.16.2':
+  '@webikon/webentor-core@0.16.3':
     dependencies:
       '@alpinejs/collapse': 3.17.6
       alpinejs: 3.17.6
