@@ -1,5 +1,25 @@
 # Webentor Starter Changelog
 
+### 2.2.3
+
+- **Acorn logs leave the web root.** The theme ships `config/logging.php` (Acorn 6.3's own, with
+  only the `single`, `daily` and `emergency` paths changed), so `laravel.log` goes to
+  `storage/logs/` in the project root instead of `web/app/cache/acorn/logs/`. A web server
+  without a rule for that folder serves the log as a download, and logs can hold secrets.
+  `/storage/` is gitignored, and `LOG_PATH` in `.env` moves the log elsewhere (`.env.example`
+  lists it).
+- **PHP must be able to create `storage/` in the project root.** Monolog creates `storage/logs/`
+  on the first write, which works where PHP runs as the owner of the site files. Where it
+  can't, that first write is a fatal error: create `storage/logs/` writable by the PHP user, or
+  set `LOG_PATH`. A deploy that syncs only tracked files and build folders leaves `storage/`
+  alone; one that rsyncs the whole project root with `--delete` must exclude `/storage/`.
+- **Consumer migration** (no codemod, since ast-grep rewrites code but can't add a file): copy
+  the theme's `config/logging.php` from the starter, or change those three paths in the
+  project's own copy. On an Acorn other than 6.3, start from that version's
+  `vendor/roots/acorn/config/logging.php` instead. Add `/storage/` to the root `.gitignore`,
+  deploy, run `wp acorn optimize:clear` on each environment, then delete the old
+  `web/app/cache/acorn/logs/*.log` on every server: they stay downloadable until removed.
+
 ### 2.2.2
 
 - **The theme locks `webentor-core` 0.16.3** (npm range `^0.16.3`): `@sliderContent` no longer

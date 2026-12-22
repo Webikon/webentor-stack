@@ -1,5 +1,10 @@
 # Webentor Theme Changelog
 
+### Version 2.2.3
+
+- `config/logging.php`: Acorn logs go to `storage/logs/` in the project root, outside the web
+  root, instead of `web/app/cache/acorn/logs/`. See the starter changelog for the migration.
+
 ### Version 2.2.2
 
 - Locks `webentor-core` 0.16.3 (no more mbstring deprecation from `@sliderContent`). See the
