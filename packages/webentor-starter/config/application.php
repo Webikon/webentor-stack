@@ -82,6 +82,22 @@ Config::define('WP_CONTENT_DIR', $webroot_dir . Config::get('CONTENT_DIR'));
 Config::define('WP_CONTENT_URL', $webroot_host . Config::get('CONTENT_DIR'));
 
 /**
+ * Acorn storage (logs, compiled views, file cache, sessions) outside the web root.
+ * Acorn creates the folders only for its default path, web/app/cache/acorn, and fails to boot
+ * without framework/cache. If PHP can't write here, keep that default instead of going down.
+ */
+$acorn_storage = $root_dir . '/storage';
+$acorn_storage_ready = true;
+foreach (['framework/cache', 'framework/views', 'framework/sessions', 'logs'] as $acorn_dir) {
+    // @: concurrent first requests may race to create it
+    is_dir("$acorn_storage/$acorn_dir") || @mkdir("$acorn_storage/$acorn_dir", 0755, true);
+    $acorn_storage_ready = $acorn_storage_ready && is_writable("$acorn_storage/$acorn_dir");
+}
+if ($acorn_storage_ready) {
+    Config::define('ACORN_STORAGE_PATH', $acorn_storage);
+}
+
+/**
  * DB settings
  */
 if (env('DB_SSL')) {

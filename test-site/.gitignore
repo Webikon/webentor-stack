@@ -28,6 +28,7 @@ composer.lock
 
 # Logs
 *.log
+/storage/
 
 # WP-CLI
 wp-cli.local.yml

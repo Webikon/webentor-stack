@@ -171,7 +171,8 @@ In Blade, because it is compiled to PHP, you need to add breakpoint manually wit
 
 ### Troubleshoot
 
-- If there is some problem with blade views like they are not rendered correctly or you are gettings errors from Acorn about Providers, etc. Try to run `wp acorn optimize:clear` from terminal or manually remove `web/app/cache/acorn` folder, that would clear all blade cache.
+- If there is some problem with blade views like they are not rendered correctly or you are gettings errors from Acorn about Providers, etc. Try to run `wp acorn optimize:clear` from terminal or manually remove `storage/framework` folder, that would clear all blade cache.
+- Acorn storage (logs, compiled views, sessions) is `storage/` in the project root, set as `ACORN_STORAGE_PATH` in `config/application.php`. If PHP can't write there, Acorn falls back to `web/app/cache/acorn`.
 
 ## More documentation
 

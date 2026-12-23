@@ -1,5 +1,10 @@
 # Webentor Theme Changelog
 
+### Version 2.2.3
+
+- Acorn storage moves to `storage/` in the project root, outside the web root. See the starter
+  changelog.
+
 ### Version 2.2.2
 
 - Locks `webentor-core` 0.16.3 (no more mbstring deprecation from `@sliderContent`). See the

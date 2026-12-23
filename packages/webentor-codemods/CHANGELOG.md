@@ -1,5 +1,11 @@
 # Webentor Codemods Changelog
 
+## 0.3.7
+
+- Add the `starter-2.2.3` migration (starter/theme **2.2.2 → 2.2.3**): adds the block that moves
+  Acorn storage to `storage/` in the project root to `config/application.php`. Stock code only; the
+  `customized/` fixture guards a file that already sets `ACORN_STORAGE_PATH`.
+
 ## 0.3.6
 
 - Add the `0.16.0` migration (webentor-core **0.15 → 0.16**, starter/theme 2.2.0): raises the theme's

@@ -1,5 +1,16 @@
 # Webentor Starter Changelog
 
+### 2.2.3
+
+- **Acorn storage leaves the web root.** `config/application.php` sets `ACORN_STORAGE_PATH` to
+  `storage/` in the project root and creates the folders Acorn needs, so logs, compiled views,
+  file cache and sessions no longer sit in `web/app/cache/acorn/`, where a web server without a
+  rule for that folder serves `laravel.log` as a download. If PHP can't write to `storage/`, Acorn
+  keeps using the old path, so the site stays up.
+- **Consumer migration:** the `starter-2.2.3` codemod adds the block to a stock
+  `config/application.php`. Its README lists the manual steps: gitignore `/storage/`, check after
+  the deploy that `storage/` is in use, then delete the old `web/app/cache/acorn/`.
+
 ### 2.2.2
 
 - **The theme locks `webentor-core` 0.16.3** (npm range `^0.16.3`): `@sliderContent` no longer

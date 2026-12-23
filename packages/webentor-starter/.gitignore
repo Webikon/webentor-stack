@@ -18,6 +18,8 @@ web/.htaccess
 
 # Logs
 *.log
+# Acorn storage, kept outside the web root (config/application.php)
+/storage/
 
 # Dotenv
 .env
