@@ -18,7 +18,7 @@ web/.htaccess
 
 # Logs
 *.log
-# Acorn (Laravel) log, kept outside the web root (theme config/logging.php)
+# Acorn storage, kept outside the web root (config/application.php)
 /storage/
 
 # Dotenv

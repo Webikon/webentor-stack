@@ -142,6 +142,22 @@
         { "entry": "changelog/theme.md", "target": "web/app/themes/*/changelog.md", "marker": "### Version 2.2.0" }
       ],
       "docs": "README.md"
+    },
+    {
+      "id": "starter-2.2.3",
+      "title": "Move Acorn storage outside the web root — starter 2.2.3",
+      "description": "Adds a block to config/application.php that creates storage/ in the project root and points ACORN_STORAGE_PATH at it, so laravel.log is no longer inside the web root. Falls back to web/app/cache/acorn when PHP can't write there. Stock code only; a file that already sets ACORN_STORAGE_PATH is left alone (see README). No dependency ranges moved.",
+      "appliesTo": {
+        "package": "webentor-starter",
+        "from": "2.2.2",
+        "to": "2.2.3"
+      },
+      "rules": ["rules/acorn-storage.yml"],
+      "changelog": [
+        { "entry": "changelog/root.md", "target": "changelog.md", "marker": "### 2.2.3" },
+        { "entry": "changelog/theme.md", "target": "web/app/themes/*/changelog.md", "marker": "### Version 2.2.3" }
+      ],
+      "docs": "README.md"
     }
   ]
 }

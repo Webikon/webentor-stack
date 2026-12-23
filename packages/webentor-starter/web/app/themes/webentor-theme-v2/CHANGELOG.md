@@ -2,8 +2,8 @@
 
 ### Version 2.2.3
 
-- `config/logging.php`: Acorn logs go to `storage/logs/` in the project root, outside the web
-  root, instead of `web/app/cache/acorn/logs/`. See the starter changelog for the migration.
+- Acorn storage moves to `storage/` in the project root, outside the web root. See the starter
+  changelog.
 
 ### Version 2.2.2
 
